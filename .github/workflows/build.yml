@@ -16,11 +16,13 @@ jobs:
           version: '5.15.2'
           host: 'windows'
           arch: 'win64_mingw81'
-      - name: Installer curl avec choco
-        run: choco install curl -y
+      - name: Télécharger curl
+        run: |
+          curl -L https://github.com/curl/curl/releases/download/curl-7_88_1/curl-7.88.1-win64-mingw.zip -o curl.zip
+          7z x curl.zip -oC:\curl
       - name: Compiler
         run: |
-          qmake rootshop.pro -spec win32-g++ CONFIG+=release "INCLUDEPATH+=C:\Program Files\curl\include" "LIBS+=-LC:\Program Files\curl\lib -lcurl"
+          qmake rootshop.pro -spec win32-g++ CONFIG+=release "INCLUDEPATH+=C:\curl\curl-7.88.1-win64-mingw\include" "LIBS+=-LC:\curl\curl-7.88.1-win64-mingw\lib -lcurl"
           mingw32-make -j2
       - name: Vérifier les fichiers générés
         run: dir /s *.exe

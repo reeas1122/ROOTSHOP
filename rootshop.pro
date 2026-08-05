@@ -16,4 +16,5 @@ macx {
     QMAKE_LFLAGS += -Wl,-framework,Metal
     QMAKE_LFLAGS += -Wl,-framework,DiskArbitration
     QMAKE_LFLAGS += -Wl,-framework,IOKit
+    QMAKE_LFLAGS -= -framework AGL
 }
