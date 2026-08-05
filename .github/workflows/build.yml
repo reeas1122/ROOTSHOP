@@ -16,12 +16,13 @@ jobs:
           version: '5.15.2'
           host: 'windows'
           arch: 'win64_mingw81'
-      - name: Installer libcurl avec vcpkg
-        run: |
-          vcpkg install curl:x64-windows
+      - name: Installer curl
+        uses: actions/setup-curl@v1
+        with:
+          version: '7.88.1'
       - name: Compiler
         run: |
-          qmake rootshop.pro -spec win32-g++ CONFIG+=release "INCLUDEPATH += C:\vcpkg\installed\x64-windows\include" "LIBS += -LC:\vcpkg\installed\x64-windows\lib"
+          qmake rootshop.pro -spec win32-g++ CONFIG+=release
           mingw32-make -j2
       - name: Vérifier les fichiers générés
         run: dir /s *.exe

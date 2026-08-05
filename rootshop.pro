@@ -6,12 +6,10 @@ CONFIG += sdk_no_version_check
 LIBS += -lcurl
 SOURCES += rootshop.cpp
 
-# Linux
 unix:!macx {
     LIBS += -lGL
 }
 
-# Mac - suppression AGL
 macx {
     CONFIG += no_framework
     QMAKE_LFLAGS += -Wl,-framework,OpenGL
@@ -19,4 +17,5 @@ macx {
     QMAKE_LFLAGS += -Wl,-framework,Metal
     QMAKE_LFLAGS += -Wl,-framework,DiskArbitration
     QMAKE_LFLAGS += -Wl,-framework,IOKit
+    QMAKE_LFLAGS -= -framework AGL
 }
