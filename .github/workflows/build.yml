@@ -16,14 +16,13 @@ jobs:
           version: '5.15.2'
           host: 'windows'
           arch: 'win64_mingw81'
-      - name: Installer libcurl (msys2)
+      - name: Télécharger libcurl officiel (MinGW)
         run: |
-          C:\msys64\usr\bin\pacman -S --noconfirm mingw-w64-x86_64-curl
-      - name: Configurer les chemins
-        run: |
-          echo "C:\msys64\mingw64\include" >> $env:GITHUB_PATH
-          echo "C:\msys64\mingw64\lib" >> $env:GITHUB_PATH
-          echo "C:\msys64\mingw64\bin" >> $env:GITHUB_PATH
+          curl -L https://curl.se/windows/dl-7.88.1_9/curl-7.88.1_9-win64-mingw.zip -o curl.zip
+          7z x curl.zip -oC:\curl
+          echo "C:\curl\curl-7.88.1_9-win64-mingw\include" >> $env:GITHUB_PATH
+          echo "C:\curl\curl-7.88.1_9-win64-mingw\lib" >> $env:GITHUB_PATH
+          echo "C:\curl\curl-7.88.1_9-win64-mingw\bin" >> $env:GITHUB_PATH
       - name: Compiler
         run: |
           qmake rootshop.pro -spec win32-g++ CONFIG+=release
@@ -50,7 +49,7 @@ jobs:
       - name: Compiler (sans AGL)
         run: |
           export PATH=${{ env.Qt5_Dir }}/bin:$PATH
-          qmake rootshop.pro -spec macx-clang CONFIG+=release CONFIG+=sdk_no_version_check QMAKE_LFLAGS="-Wl,-framework,OpenGL -Wl,-framework,AppKit -Wl,-framework,Metal -Wl,-framework,DiskArbitration -Wl,-framework,IOKit"
+          qmake rootshop.pro -spec macx-clang CONFIG+=release CONFIG+=sdk_no_version_check
           make -j2
       - name: Vérifier les fichiers générés
         run: ls -la
