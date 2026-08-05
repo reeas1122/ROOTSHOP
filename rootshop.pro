@@ -11,11 +11,14 @@ unix:!macx {
     LIBS += -lGL
 }
 
-# Pour Mac - frameworks nécessaires, sans option problématique
+# Pour Mac - désactiver AGL et utiliser les frameworks nécessaires
 macx {
+    CONFIG += no_framework
     QMAKE_LFLAGS += -Wl,-framework,OpenGL
     QMAKE_LFLAGS += -Wl,-framework,AppKit
     QMAKE_LFLAGS += -Wl,-framework,Metal
     QMAKE_LFLAGS += -Wl,-framework,DiskArbitration
     QMAKE_LFLAGS += -Wl,-framework,IOKit
+    # Supprimer AGL des flags
+    QMAKE_LFLAGS -= -framework AGL
 }
