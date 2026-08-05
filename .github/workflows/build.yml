@@ -1,0 +1,55 @@
+name: Compiler ROOTSHOP
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer Qt
+        run: choco install qt5-default -y
+      - name: Compiler
+        run: |
+          qmake rootshop.pro
+          make
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ROOTSHOP-Windows
+          path: release/ROOTSHOP_ULTIME.exe
+
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer Qt
+        run: brew install qt
+      - name: Compiler
+        run: |
+          qmake rootshop.pro
+          make
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ROOTSHOP-Mac
+          path: ROOTSHOP_ULTIME.app
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer Qt
+        run: sudo apt update && sudo apt install -y qt5-default libcurl4-openssl-dev
+      - name: Compiler
+        run: |
+          qmake rootshop.pro
+          make
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ROOTSHOP-Linux
+          path: ROOTSHOP_ULTIME
