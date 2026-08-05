@@ -16,10 +16,12 @@ jobs:
           version: '5.15.2'
           host: 'windows'
           arch: 'win64_mingw81'
-      - name: Installer curl
-        uses: actions/setup-curl@v1
-        with:
-          version: '7.88.1'
+      - name: Installer curl avec msys2
+        run: |
+          C:\msys64\usr\bin\pacman -S --noconfirm mingw-w64-x86_64-curl
+          echo "C:\msys64\mingw64\include" >> $env:GITHUB_PATH
+          echo "C:\msys64\mingw64\lib" >> $env:GITHUB_PATH
+          echo "C:\msys64\mingw64\bin" >> $env:GITHUB_PATH
       - name: Compiler
         run: |
           qmake rootshop.pro -spec win32-g++ CONFIG+=release
@@ -46,7 +48,7 @@ jobs:
       - name: Compiler
         run: |
           export PATH=${{ env.Qt5_Dir }}/bin:$PATH
-          qmake rootshop.pro -spec macx-clang CONFIG+=release CONFIG+=sdk_no_version_check CONFIG+=no_framework
+          qmake rootshop.pro -spec macx-clang CONFIG+=release CONFIG+=sdk_no_version_check CONFIG+=no_framework QMAKE_LFLAGS="-Wl,-framework,OpenGL -Wl,-framework,AppKit -Wl,-framework,Metal -Wl,-framework,DiskArbitration -Wl,-framework,IOKit"
           make -j2
       - name: Vérifier les fichiers générés
         run: ls -la
