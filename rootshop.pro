@@ -6,12 +6,12 @@ CONFIG += sdk_no_version_check
 LIBS += -lcurl
 SOURCES += rootshop.cpp
 
-# Pour Linux
+# Linux
 unix:!macx {
     LIBS += -lGL
 }
 
-# Pour Mac - désactiver AGL et utiliser les frameworks nécessaires
+# Mac - suppression AGL
 macx {
     CONFIG += no_framework
     QMAKE_LFLAGS += -Wl,-framework,OpenGL
@@ -19,6 +19,4 @@ macx {
     QMAKE_LFLAGS += -Wl,-framework,Metal
     QMAKE_LFLAGS += -Wl,-framework,DiskArbitration
     QMAKE_LFLAGS += -Wl,-framework,IOKit
-    # Supprimer AGL des flags
-    QMAKE_LFLAGS -= -framework AGL
 }

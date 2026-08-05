@@ -16,17 +16,12 @@ jobs:
           version: '5.15.2'
           host: 'windows'
           arch: 'win64_mingw81'
-      - name: Installer libcurl avec choco
+      - name: Installer libcurl avec vcpkg
         run: |
-          choco install curl -y --version=7.88.1
-      - name: Configurer les chemins libcurl
-        run: |
-          echo "C:\ProgramData\chocolatey\lib\curl\tools\curl-7.88.1-win64-mingw\include" >> $env:GITHUB_PATH
-          echo "C:\ProgramData\chocolatey\lib\curl\tools\curl-7.88.1-win64-mingw\lib" >> $env:GITHUB_PATH
-          echo "C:\ProgramData\chocolatey\lib\curl\tools\curl-7.88.1-win64-mingw\bin" >> $env:GITHUB_PATH
+          vcpkg install curl:x64-windows
       - name: Compiler
         run: |
-          qmake rootshop.pro -spec win32-g++ CONFIG+=release
+          qmake rootshop.pro -spec win32-g++ CONFIG+=release "INCLUDEPATH += C:\vcpkg\installed\x64-windows\include" "LIBS += -LC:\vcpkg\installed\x64-windows\lib"
           mingw32-make -j2
       - name: Vérifier les fichiers générés
         run: dir /s *.exe
@@ -47,7 +42,7 @@ jobs:
           host: 'mac'
       - name: Installer libcurl
         run: brew install curl
-      - name: Compiler (sans AGL)
+      - name: Compiler
         run: |
           export PATH=${{ env.Qt5_Dir }}/bin:$PATH
           qmake rootshop.pro -spec macx-clang CONFIG+=release CONFIG+=sdk_no_version_check CONFIG+=no_framework
