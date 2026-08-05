@@ -16,6 +16,8 @@ jobs:
           version: '5.15.2'
           host: 'windows'
           arch: 'win64_mingw81'
+      - name: Installer libcurl
+        run: choco install curl -y
       - name: Configurer l'environnement
         run: |
           echo "Qt5_DIR=$env:Qt5_Dir" >> $env:GITHUB_ENV
@@ -46,7 +48,7 @@ jobs:
       - name: Compiler
         run: |
           export PATH=${{ env.Qt5_Dir }}/bin:$PATH
-          qmake rootshop.pro -spec macx-clang CONFIG+=release
+          qmake rootshop.pro -spec macx-clang CONFIG+=release CONFIG+=sdk_no_version_check
           make -j2
       - name: Vérifier les fichiers générés
         run: ls -la

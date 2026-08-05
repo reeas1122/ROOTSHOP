@@ -1,5 +1,6 @@
 QT += core widgets sql network
 TARGET = ROOTSHOP_ULTIMATE
 TEMPLATE = app
-SOURCES += rootshop.cpp
+CONFIG += c++11 release
 LIBS += -lcurl
+SOURCES += rootshop.cpp
