@@ -11,12 +11,11 @@ unix:!macx {
     LIBS += -lGL
 }
 
-# Pour Mac - suppression forcée de AGL
+# Pour Mac - frameworks nécessaires, sans option problématique
 macx {
     QMAKE_LFLAGS += -Wl,-framework,OpenGL
     QMAKE_LFLAGS += -Wl,-framework,AppKit
     QMAKE_LFLAGS += -Wl,-framework,Metal
     QMAKE_LFLAGS += -Wl,-framework,DiskArbitration
     QMAKE_LFLAGS += -Wl,-framework,IOKit
-    QMAKE_LFLAGS += -Wl,-no_weak_framework
 }

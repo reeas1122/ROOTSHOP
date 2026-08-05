@@ -16,13 +16,11 @@ jobs:
           version: '5.15.2'
           host: 'windows'
           arch: 'win64_mingw81'
-      - name: Télécharger libcurl officiel (MinGW)
+      - name: Installer libcurl via vcpkg
         run: |
-          curl -L https://curl.se/windows/dl-7.88.1_9/curl-7.88.1_9-win64-mingw.zip -o curl.zip
-          7z x curl.zip -oC:\curl
-          echo "C:\curl\curl-7.88.1_9-win64-mingw\include" >> $env:GITHUB_PATH
-          echo "C:\curl\curl-7.88.1_9-win64-mingw\lib" >> $env:GITHUB_PATH
-          echo "C:\curl\curl-7.88.1_9-win64-mingw\bin" >> $env:GITHUB_PATH
+          vcpkg install curl:x64-windows
+          echo "C:\vcpkg\installed\x64-windows\include" >> $env:GITHUB_PATH
+          echo "C:\vcpkg\installed\x64-windows\lib" >> $env:GITHUB_PATH
       - name: Compiler
         run: |
           qmake rootshop.pro -spec win32-g++ CONFIG+=release
@@ -46,7 +44,7 @@ jobs:
           host: 'mac'
       - name: Installer libcurl
         run: brew install curl
-      - name: Compiler (sans AGL)
+      - name: Compiler
         run: |
           export PATH=${{ env.Qt5_Dir }}/bin:$PATH
           qmake rootshop.pro -spec macx-clang CONFIG+=release CONFIG+=sdk_no_version_check
