@@ -16,12 +16,11 @@ jobs:
           version: '5.15.2'
           host: 'windows'
           arch: 'win64_mingw81'
-      - name: Installer libcurl
-        run: choco install curl -y
-      - name: Configurer l'environnement
+      - name: Installer libcurl avec vcpkg
         run: |
-          echo "Qt5_DIR=$env:Qt5_Dir" >> $env:GITHUB_ENV
-          echo "PATH=$env:PATH;$env:Qt5_Dir\bin" >> $env:GITHUB_ENV
+          vcpkg install curl:x64-windows
+          echo "C:\vcpkg\installed\x64-windows\include" >> $env:GITHUB_PATH
+          echo "C:\vcpkg\installed\x64-windows\lib" >> $env:GITHUB_PATH
       - name: Compiler
         run: |
           qmake rootshop.pro -spec win32-g++ CONFIG+=release
