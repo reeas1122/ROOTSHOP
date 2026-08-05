@@ -11,11 +11,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Installer Qt
-        run: choco install qt5-default -y
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '5.15.2'
+          host: 'windows'
+          arch: 'win64_mingw81'
       - name: Compiler
         run: |
           qmake rootshop.pro
-          make
+          mingw32-make
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
@@ -27,7 +31,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Installer Qt
-        run: brew install qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '5.15.2'
+          host: 'mac'
       - name: Compiler
         run: |
           qmake rootshop.pro
@@ -43,7 +50,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Installer Qt
-        run: sudo apt update && sudo apt install -y qt5-default libcurl4-openssl-dev
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '5.15.2'
+          host: 'linux'
+      - name: Install libcurl
+        run: sudo apt update && sudo apt install -y libcurl4-openssl-dev
       - name: Compiler
         run: |
           qmake rootshop.pro
