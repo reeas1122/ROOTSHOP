@@ -2,7 +2,6 @@ QT += core widgets sql network
 TARGET = ROOTSHOP_ULTIMATE
 TEMPLATE = app
 CONFIG += c++11 release
-CONFIG += sdk_no_version_check
 LIBS += -lcurl
 SOURCES += rootshop.cpp
 
@@ -17,5 +16,4 @@ macx {
     QMAKE_LFLAGS += -Wl,-framework,Metal
     QMAKE_LFLAGS += -Wl,-framework,DiskArbitration
     QMAKE_LFLAGS += -Wl,-framework,IOKit
-    QMAKE_LFLAGS -= -framework AGL
 }
