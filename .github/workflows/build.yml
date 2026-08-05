@@ -16,10 +16,14 @@ jobs:
           version: '5.15.2'
           host: 'windows'
           arch: 'win64_mingw81'
+      - name: Configurer l'environnement
+        run: |
+          echo "Qt5_DIR=$env:Qt5_Dir" >> $env:GITHUB_ENV
+          echo "PATH=$env:PATH;$env:Qt5_Dir\bin" >> $env:GITHUB_ENV
       - name: Compiler
         run: |
-          qmake rootshop.pro
-          mingw32-make
+          qmake rootshop.pro -spec win32-g++ CONFIG+=release
+          mingw32-make -j2
       - name: Vérifier les fichiers générés
         run: dir /s *.exe
       - name: Upload
@@ -37,10 +41,13 @@ jobs:
         with:
           version: '5.15.2'
           host: 'mac'
+      - name: Install libcurl
+        run: brew install curl
       - name: Compiler
         run: |
-          qmake rootshop.pro
-          make
+          export PATH=${{ env.Qt5_Dir }}/bin:$PATH
+          qmake rootshop.pro -spec macx-clang CONFIG+=release
+          make -j2
       - name: Vérifier les fichiers générés
         run: ls -la
       - name: Upload
@@ -63,7 +70,7 @@ jobs:
       - name: Compiler
         run: |
           qmake rootshop.pro
-          make
+          make -j2
       - name: Vérifier les fichiers générés
         run: ls -la
       - name: Upload
