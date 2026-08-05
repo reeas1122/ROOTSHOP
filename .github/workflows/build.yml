@@ -16,11 +16,14 @@ jobs:
           version: '5.15.2'
           host: 'windows'
           arch: 'win64_mingw81'
-      - name: Installer libcurl avec vcpkg
+      - name: Installer libcurl (msys2)
         run: |
-          vcpkg install curl:x64-windows
-          echo "C:\vcpkg\installed\x64-windows\include" >> $env:GITHUB_PATH
-          echo "C:\vcpkg\installed\x64-windows\lib" >> $env:GITHUB_PATH
+          C:\msys64\usr\bin\pacman -S --noconfirm mingw-w64-x86_64-curl
+      - name: Configurer les chemins
+        run: |
+          echo "C:\msys64\mingw64\include" >> $env:GITHUB_PATH
+          echo "C:\msys64\mingw64\lib" >> $env:GITHUB_PATH
+          echo "C:\msys64\mingw64\bin" >> $env:GITHUB_PATH
       - name: Compiler
         run: |
           qmake rootshop.pro -spec win32-g++ CONFIG+=release
@@ -42,12 +45,12 @@ jobs:
         with:
           version: '5.15.2'
           host: 'mac'
-      - name: Install libcurl
+      - name: Installer libcurl
         run: brew install curl
-      - name: Compiler
+      - name: Compiler (sans AGL)
         run: |
           export PATH=${{ env.Qt5_Dir }}/bin:$PATH
-          qmake rootshop.pro -spec macx-clang CONFIG+=release CONFIG+=sdk_no_version_check
+          qmake rootshop.pro -spec macx-clang CONFIG+=release CONFIG+=sdk_no_version_check QMAKE_LFLAGS="-Wl,-framework,OpenGL -Wl,-framework,AppKit -Wl,-framework,Metal -Wl,-framework,DiskArbitration -Wl,-framework,IOKit"
           make -j2
       - name: Vérifier les fichiers générés
         run: ls -la
@@ -66,7 +69,7 @@ jobs:
         with:
           version: '5.15.2'
           host: 'linux'
-      - name: Install libcurl
+      - name: Installer libcurl
         run: sudo apt update && sudo apt install -y libcurl4-openssl-dev
       - name: Compiler
         run: |
