@@ -20,11 +20,13 @@ jobs:
         run: |
           qmake rootshop.pro
           mingw32-make
+      - name: Vérifier les fichiers générés
+        run: dir /s *.exe
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
           name: ROOTSHOP-Windows
-          path: release/ROOTSHOP_ULTIME.exe
+          path: release/ROOTSHOP_ULTIMATE.exe
 
   build-mac:
     runs-on: macos-latest
@@ -39,11 +41,13 @@ jobs:
         run: |
           qmake rootshop.pro
           make
+      - name: Vérifier les fichiers générés
+        run: ls -la
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
           name: ROOTSHOP-Mac
-          path: ROOTSHOP_ULTIME.app
+          path: ROOTSHOP_ULTIMATE.app
 
   build-linux:
     runs-on: ubuntu-latest
@@ -60,10 +64,10 @@ jobs:
         run: |
           qmake rootshop.pro
           make
-      - name: Vérifier le fichier généré
+      - name: Vérifier les fichiers générés
         run: ls -la
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
           name: ROOTSHOP-Linux
-          path: ROOTSHOP_ULTIME
+          path: ROOTSHOP_ULTIMATE
