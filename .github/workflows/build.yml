@@ -60,6 +60,8 @@ jobs:
         run: |
           qmake rootshop.pro
           make
+      - name: Vérifier le fichier généré
+        run: ls -la
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
